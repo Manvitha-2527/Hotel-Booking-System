@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2 id="welcomeMsg">Welcome!</h2>
+    <p>Select an action:</p>
+
+    <!-- Link to booking page -->
+    <button onclick="location.href='booking.html'">Book a Room</button>
+
+    <!-- Link to My Bookings page -->
+    <button onclick="location.href='mybookings.html'">View My Bookings</button>
+
+    <!-- Logout button -->
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Display logged-in username if stored
+    const username = localStorage.getItem("username") || "Guest";
+    document.getElementById("welcomeMsg").textContent = `Welcome, ${username}!`;
+
+    function logout() {
+      alert("You have been logged out.");
+      localStorage.removeItem("username"); // optional: remove login info
+      window.location.href = "index.html"; // redirect to login page
+    }
+  </script>
+</body>
+</html>

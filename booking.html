@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Booking</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Hotel Room Booking</h2>
+    <p>Select a floor:</p>
+    <select id="floor" onchange="showRooms()">
+      <option value="">Select Floor</option>
+      <script>
+        for (let i = 1; i <= 5; i++) {
+          document.write(`<option value="${i}">Floor ${i}</option>`);
+        }
+      </script>
+    </select>
+
+    <div id="rooms" class="room-grid"></div>
+
+    <h3>Selected Rooms:</h3>
+    <ul id="selectedRoomsList"></ul>
+
+    <button onclick="confirmBooking()" id="confirmBtn">Confirm Booking</button>
+    <button onclick="goBack()">Back to Dashboard</button>
+  </div>
+
+  <script src="script1.js"></script>
+</body>
+</html>

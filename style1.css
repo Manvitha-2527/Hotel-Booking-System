@@ -1,0 +1,41 @@
+body {
+  font-family: Arial, sans-serif;
+  background:grey;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.login-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 40px 50px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.2);
+  text-align: center;      /* Centers all text */
+  width: 300px;
+}
+
+h2 {
+  margin-bottom: 20px;     /* Space below welcome message */
+}
+
+p {
+  margin-bottom: 20px;     /* Space below description */
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #1e90ff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin: 15px 0;          /* Space between buttons */
+}
+
+button:hover {
+  background-color: #1c86ee;
+}

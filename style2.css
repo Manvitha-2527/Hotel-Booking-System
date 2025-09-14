@@ -1,0 +1,31 @@
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  grid-gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.room-grid button.available {
+  background-color: #28a745;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.room-grid button.selected {
+  background-color: #ffc107;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.room-grid button.booked {
+  background-color: #dc3545;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  cursor: not-allowed;
+}

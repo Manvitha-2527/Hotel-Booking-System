@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>My Booked Rooms</h2>
+    <ul id="bookedRoomsList"></ul>
+    <button onclick="goBack()">Back to Dashboard</button>
+  </div>
+
+  <script>
+    const username = localStorage.getItem("username") || "Guest";
+    let bookedRooms = JSON.parse(localStorage.getItem(`bookedRooms_${username}`)) || [];
+
+    function displayBookedRooms() {
+        const list = document.getElementById("bookedRoomsList");
+        list.innerHTML = "";
+
+        if (bookedRooms.length === 0) {
+            list.innerHTML = "<li>No rooms booked yet.</li>";
+            return;
+        }
+
+        bookedRooms.forEach((room, index) => {
+            const li = document.createElement("li");
+            li.textContent = `Room ${room}`;
+
+            // Cancel button
+            const cancelBtn = document.createElement("button");
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.style.marginLeft = "10px";
+            cancelBtn.onclick = () => cancelBooking(index);
+
+            li.appendChild(cancelBtn);
+            list.appendChild(li);
+        });
+    }
+
+    function cancelBooking(index) {
+        bookedRooms.splice(index, 1);
+        localStorage.setItem(`bookedRooms_${username}`, JSON.stringify(bookedRooms));
+        displayBookedRooms();
+    }
+
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+
+    displayBookedRooms(); // Show bookings on page load
+  </script>
+</body>
+</html>
